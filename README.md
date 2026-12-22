@@ -9,6 +9,16 @@
 
 ---
 
+## 💡 开发动机
+
+> **手里的 OpenCode Go 躺着大量“大肥鱼”额度花不完，而 Antigravity 原生 `/swarm` 跑几轮额度就不够用了……**
+
+原生 `/swarm` 固然香，但锁死平台内置受管模型，并发一开额度肉眼可见地蒸发。于是就有了 `agy-open-swarm`：
+- 让 **Antigravity 原生旗舰** 稳坐蜂巢正中当 **👑 皇冠协调者**（专心做架构规划、任务切分、Diff 终审与合并）；
+- 把真正暴吃 Token 的**并行编码、单测编写、多路交叉审计**全甩给你的 **OpenCode Go / DeepSeek / OpenRouter / 本地 Ollama** 等任意 OpenAI 兼容 API，彻底实现「主平台省额度 + 外部大肥鱼火力全开」！
+
+---
+
 ## ✨ 核心特性
 
 - **🔌 接入任意 OpenAI 兼容 API & 异构模型混编**
@@ -109,3 +119,4 @@ npm run uninstall-plugin
 - 所有工具调用均在工作目录沙箱内运行：防护路径穿越、悬空符号链接逃逸、`.git` 目录写保护与大文件 OOM 防护；默认 `allowShell: false`，只读 `verifier` 强制拦截写文件与终端命令。
 - 配置文件以 `0o600` 权限落盘，API Key 在 MCP 返回与日志输出中均自动脱敏。
 - 本项目为**非官方开源社区插件**，与 Google Antigravity、DeepSeek、OpenAI、Anthropic 等无隶属关系；看板内置的 Gemini 娘 6 套像素表情包形象源自 **zipzippipe** 的 Gemini 娘创作，特此致谢；其余像素蜜蜂、四大厂小宠与蜂巢看板均为纯代码原创绘制。
+- **PS**：像素小宠与交互动画设计参考了 **梵·醺儿** 的作品，在此一并致谢！
