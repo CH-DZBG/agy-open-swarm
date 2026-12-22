@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Open Swarm · 多模型蜂群与子代理看板</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' shape-rendering='crispEdges'%3E%3Crect width='64' height='64' rx='14' fill='%23101318'/%3E%3Crect x='23' y='12' width='3' height='3' fill='%23fde047'/%3E%3Crect x='30' y='10' width='4' height='5' fill='%23fffbeb'/%3E%3Crect x='38' y='12' width='3' height='3' fill='%23fde047'/%3E%3Crect x='23' y='15' width='18' height='3' fill='%23f59e0b'/%3E%3Crect x='17' y='19' width='3' height='3' fill='%23b6a7e6'/%3E%3Crect x='44' y='19' width='3' height='3' fill='%23b6a7e6'/%3E%3Crect x='17' y='22' width='6' height='3' fill='%23947fd6'/%3E%3Crect x='41' y='22' width='6' height='3' fill='%23947fd6'/%3E%3Crect x='17' y='25' width='30' height='18' fill='%23947fd6'/%3E%3Crect x='27' y='34' width='10' height='4' fill='%23d9cff6'/%3E%3Crect x='21' y='29' width='3' height='6' fill='%23141413'/%3E%3Crect x='40' y='29' width='3' height='6' fill='%23141413'/%3E%3Crect x='47' y='36' width='3' height='4' fill='%23735eb5'/%3E%3Crect x='50' y='29' width='3' height='8' fill='%23735eb5'/%3E%3Crect x='20' y='46' width='3' height='5' fill='%23947fd6'/%3E%3Crect x='26' y='46' width='3' height='5' fill='%23947fd6'/%3E%3Crect x='35' y='46' width='3' height='5' fill='%23947fd6'/%3E%3Crect x='41' y='46' width='3' height='5' fill='%23947fd6'/%3E%3C/svg%3E" />
   <script src="/preload.js"></script>
   <script src="/pixel_sprites.js"></script>
   <style>
@@ -853,7 +854,7 @@
   <div class="topbar">
     <div class="topbar-left">
       <div class="brand">
-        <canvas class="px-sprite" data-family="queen" data-status="working" data-size="22" width="22" height="22"></canvas>
+        <canvas class="px-sprite" data-family="gemini" data-crowned="1" data-status="working" data-color="#947fd6" data-size="24" width="24" height="24" style="width:24px;height:24px;"></canvas>
         <span>Open Swarm</span>
       </div>
       <div class="mode-pills">
@@ -1738,7 +1739,15 @@
           </span>
         </div>
         <div style="font-size:11.5px; color:var(--text-muted); font-family:var(--mono); margin-bottom:8px; word-break:break-all;">
-          ${esc(p.baseUrl)} · 默认模型: ${esc(p.defaultModel || '-')} · ${p.models?.length || 0} 个模型
+          ${esc(p.baseUrl)} · ${p.models?.length || 0} 个模型
+        </div>
+        <div style="display:flex; align-items:center; gap:6px; margin-bottom:8px; flex-wrap:wrap;">
+          <span style="font-size:11.5px; color:var(--text-dim);">当前选用模型:</span>
+          <select class="ctrl" style="max-width:240px; padding:3px 7px; font-size:11.5px;" onchange="window.__ui.quickSelectProviderModel('${esc(p.id)}', this.value)">
+            ${(p.models && p.models.length ? p.models : [{ id: p.defaultModel || '', name: p.defaultModel || '(未设置)' }]).map((m) =>
+              `<option value="${esc(m.id)}" ${m.id === (p.id === cfg.defaultProviderId ? cfg.defaultModel : p.defaultModel) ? 'selected' : ''}>${esc(m.id)}</option>`
+            ).join('')}
+          </select>
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button class="btn sm" onclick="window.__ui.editProvider('${esc(p.id)}')">编辑 / 填 Key</button>
@@ -2249,6 +2258,25 @@
       const r = await apiFetch('/api/config', { method: 'POST', body: JSON.stringify({ defaultProviderId: id, defaultModel: model }) });
       const d = await r.json();
       if (d.ok) { state.config = d.config; render(); showToast(`已将 ${id} 设为默认 Provider`); }
+    },
+    async quickSelectProviderModel(providerId, modelId) {
+      if (!modelId) return;
+      const prov = (state.config?.providers || []).find((p) => p.id === providerId);
+      if (!prov) return;
+      await apiFetch('/api/providers', {
+        method: 'POST',
+        body: JSON.stringify({ id: providerId, defaultModel: modelId, setAsDefault: providerId === state.config.defaultProviderId })
+      });
+      const r = await apiFetch('/api/config', {
+        method: 'POST',
+        body: JSON.stringify({ defaultProviderId: providerId, defaultModel: modelId })
+      });
+      const d = await r.json();
+      if (d.ok) {
+        state.config = d.config;
+        render();
+        showToast(`已切换默认模型为 ${prov.name} / ${modelId}`);
+      }
     },
     async deleteProvider(id) {
       const r = await apiFetch(`/api/providers/${encodeURIComponent(id)}`, { method: 'DELETE' });

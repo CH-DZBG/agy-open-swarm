@@ -1,19 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges">
   <rect width="64" height="64" rx="14" fill="#101318"/>
-  <polygon points="32,6 54,19 54,45 32,58 10,45 10,19" fill="#171b22" stroke="#84cc16" stroke-width="2.5"/>
-  <!-- Pixel Crown -->
-  <rect x="24" y="15" width="3" height="3" fill="#fde047"/>
-  <rect x="30" y="14" width="4" height="4" fill="#fef08a"/>
-  <rect x="37" y="15" width="3" height="3" fill="#fde047"/>
-  <rect x="24" y="18" width="16" height="3" fill="#eab308"/>
-  <!-- Pixel Wings -->
-  <rect x="17" y="21" width="6" height="6" fill="#bae6fd"/>
-  <rect x="41" y="21" width="6" height="6" fill="#bae6fd"/>
-  <!-- Pixel Bee Body -->
-  <rect x="20" y="24" width="24" height="18" fill="#f59e0b"/>
-  <rect x="22" y="22" width="20" height="4" fill="#fcd34d"/>
-  <rect x="28" y="24" width="4" height="18" fill="#291a10"/>
-  <rect x="36" y="24" width="4" height="18" fill="#291a10"/>
-  <rect x="23" y="29" width="3" height="5" fill="#0f1117"/>
-  <rect x="22" y="42" width="20" height="3" fill="#b45309"/>
+  <polygon points="32,5 55,18.5 55,45.5 32,59 9,45.5 9,18.5" fill="#171625" stroke="#a78bfa" stroke-width="2.5"/>
+  <!-- Pixel Golden Crown -->
+  <rect x="23" y="12" width="3" height="3" fill="#fde047"/>
+  <rect x="30" y="10" width="4" height="5" fill="#fffbeb"/>
+  <rect x="38" y="12" width="3" height="3" fill="#fde047"/>
+  <rect x="23" y="15" width="18" height="3" fill="#f59e0b"/>
+  <rect x="25" y="18" width="14" height="2" fill="#ca8a04"/>
+  <!-- Gemini Lavender Pixel Cat Ears -->
+  <rect x="17" y="19" width="3" height="3" fill="#b6a7e6"/>
+  <rect x="44" y="19" width="3" height="3" fill="#b6a7e6"/>
+  <rect x="17" y="22" width="6" height="3" fill="#947fd6"/>
+  <rect x="41" y="22" width="6" height="3" fill="#947fd6"/>
+  <!-- Cat Body -->
+  <rect x="17" y="25" width="30" height="18" fill="#947fd6"/>
+  <!-- Soft Lavender Glow Center -->
+  <rect x="27" y="34" width="10" height="4" fill="#d9cff6"/>
+  <!-- 1x2 Vertical Pixel Eyes -->
+  <rect x="21" y="29" width="3" height="6" fill="#141413"/>
+  <rect x="40" y="29" width="3" height="6" fill="#141413"/>
+  <!-- Cute Upward Pixel Tail -->
+  <rect x="47" y="36" width="3" height="4" fill="#735eb5"/>
+  <rect x="50" y="29" width="3" height="8" fill="#735eb5"/>
+  <!-- Bottom Shadow & 4 Little Legs -->
+  <rect x="17" y="43" width="30" height="3" fill="#735eb5"/>
+  <rect x="20" y="46" width="3" height="5" fill="#947fd6"/>
+  <rect x="26" y="46" width="3" height="5" fill="#947fd6"/>
+  <rect x="35" y="46" width="3" height="5" fill="#947fd6"/>
+  <rect x="41" y="46" width="3" height="5" fill="#947fd6"/>
 </svg>
