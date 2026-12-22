@@ -1,0 +1,27 @@
+{
+  "name": "agy-open-swarm",
+  "version": "1.0.0",
+  "description": "Multi-model OpenAI-compatible Subagent & Open Swarm plugin for Antigravity, with Git Worktree isolation, circuit breakers, and a live hexagonal honeycomb pixel dashboard.",
+  "license": "MIT",
+  "private": false,
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/worker.test.cjs test/swarm.test.cjs",
+    "install-plugin": "node setup.cjs",
+    "check": "node setup.cjs --check",
+    "uninstall-plugin": "node setup.cjs --uninstall"
+  },
+  "keywords": [
+    "antigravity",
+    "mcp",
+    "swarm",
+    "multi-agent",
+    "openai-compatible",
+    "deepseek",
+    "ollama",
+    "git-worktree",
+    "pixel-art"
+  ]
+}

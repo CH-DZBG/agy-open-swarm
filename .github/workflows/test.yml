@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node-version: [20, 22]
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Run unit & integration tests
+        run: npm test
+
+      - name: Verify Sidecar UI script syntax
+        run: |
+          node -e "const fs=require('fs'),vm=require('vm'); const html=fs.readFileSync('sidecars/monitor/ui.html','utf8'); const m=html.match(/<script>([\s\S]*?)<\/script>/g)||[]; for (const b of m) new vm.Script(b.replace(/^<script>/,'').replace(/<\/script>$/,'')); console.log('UI_SCRIPT_SYNTAX_OK', m.length);"

@@ -1,0 +1,13 @@
+{
+  "name": "agy-open-swarm",
+  "displayName": "Open Swarm 开放蜂群",
+  "version": "1.0.0",
+  "description": "多模型双模编码协作插件：支持接入任意 OpenAI 兼容 API 与任意模型混编；同时提供「子代理模式」与「开放蜂群模式」，配备 1:1 仿原生 Swarm 四视图（概览、消息板、成员、六边形蜂巢关系图与时间轴回放）、动态像素蜜蜂与四大厂像素小宠（DeepSeek 蓝鲸 / GPT 银白小龙 / Claude 橘怪 / Gemini 紫猫），以及 Git Worktree 隔离审查合并。",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "打开 Open Swarm 看板，配置我的多个 API Provider 与默认模型，并预览像素小宠和演示蜂群",
+    "用开放蜂群模式（swarm_create）组建一个多模型团队：让不同模型分工实现模块与交叉审查，完成后由你审查 diff 并合并",
+    "用子代理模式（worker_start_task）把当前需求拆成 2~3 个互不冲突的 worktree 并发任务实现，并用 worker_wait_tasks 收口验收",
+    "把刚才审查出的问题通过 worker_continue_session 或 swarm_post 发回继续返工修复"
+  ]
+}
