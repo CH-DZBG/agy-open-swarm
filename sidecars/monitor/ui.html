@@ -742,115 +742,87 @@
     }
     .toast.show { display: block; }
 
-    /* Gemini-chan Companion Widget & Watermark */
-    .gemini-watermark {
+    /* Gemini-chan Background Layer (Corner / Fullscreen) + Non-blocking Chat Bubble */
+    .gemini-bg-layer {
       position: fixed;
-      right: 18px;
-      bottom: 18px;
-      width: 240px;
-      height: 240px;
       pointer-events: none;
       z-index: 1;
-      opacity: 0.16;
       display: none;
-      filter: drop-shadow(0 0 18px rgba(148, 127, 214, 0.25));
+      transition: opacity 0.25s ease, transform 0.25s ease;
     }
-    .gemini-watermark.show { display: block; }
-    .gemini-watermark canvas {
-      width: 100%;
-      height: 100%;
-      image-rendering: pixelated;
+    .gemini-bg-layer.mode-corner {
       display: block;
-    }
-
-    .gemini-widget {
-      position: fixed;
       right: 16px;
-      bottom: 58px;
-      width: 122px;
-      background: rgba(18, 21, 28, 0.86);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(167, 139, 250, 0.35);
-      border-radius: 12px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), 0 0 18px rgba(148, 127, 214, 0.16);
-      z-index: 35;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      padding: 6px;
-      user-select: none;
+      bottom: 16px;
+      width: 220px;
+      height: 220px;
+      opacity: 0.28;
+      filter: drop-shadow(0 0 18px rgba(148, 127, 214, 0.26));
     }
-    .gemini-widget.show { display: flex; }
-    .gemini-widget.minimized { width: 52px; padding: 4px; border-radius: 999px; }
-    .gemini-widget-head {
-      width: 100%;
+    .gemini-bg-layer.mode-corner.excited {
+      opacity: 0.58;
+      transform: scale(1.04);
+    }
+    .gemini-bg-layer.mode-fullbg {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 10px;
-      color: #c4b5fd;
-      cursor: grab;
-      padding: 0 2px 4px;
-    }
-    .gemini-widget-head:active { cursor: grabbing; }
-    .gemini-widget.minimized .gemini-widget-head,
-    .gemini-widget.minimized .gemini-widget-foot { display: none; }
-    .gemini-mini-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      cursor: pointer;
-      padding: 0 3px;
-      font-size: 11px;
-      line-height: 1;
-    }
-    .gemini-mini-btn:hover { color: #fff; }
-    .gemini-stage {
-      position: relative;
-      width: 96px;
-      height: 96px;
-      cursor: pointer;
-      display: flex;
+      inset: 44px 0 0 0;
       align-items: center;
       justify-content: center;
+      opacity: 0.14;
+      filter: drop-shadow(0 0 36px rgba(148, 127, 214, 0.22));
     }
-    .gemini-widget.minimized .gemini-stage { width: 42px; height: 42px; }
-    .gemini-stage canvas {
-      width: 100%;
-      height: 100%;
+    .gemini-bg-layer.mode-fullbg.excited {
+      opacity: 0.28;
+    }
+    .gemini-bg-layer canvas {
       image-rendering: pixelated;
       display: block;
     }
-    .gemini-bubble {
-      position: absolute;
-      bottom: calc(100% + 6px);
-      right: 0;
-      min-width: 120px;
-      max-width: 190px;
-      background: #1e1b2e;
-      border: 1px solid rgba(167, 139, 250, 0.5);
-      color: #ede9fe;
-      border-radius: 8px;
-      padding: 5px 8px;
-      font-size: 11px;
-      line-height: 1.35;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-      pointer-events: none;
-      display: none;
-      white-space: normal;
-    }
-    .gemini-bubble.show { display: block; }
-    .gemini-widget-foot {
+    .gemini-bg-layer.mode-corner canvas {
       width: 100%;
+      height: 100%;
+    }
+    .gemini-bg-layer.mode-fullbg canvas {
+      width: min(86vw, 86vh);
+      height: min(86vw, 86vh);
+      object-fit: contain;
+    }
+
+    .gemini-chat-bubble {
+      position: fixed;
+      max-width: 290px;
+      background: rgba(24, 20, 42, 0.94);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(167, 139, 250, 0.55);
+      color: #f3e8ff;
+      border-radius: 11px;
+      padding: 9px 13px;
+      font-size: 12.5px;
+      line-height: 1.48;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 18px rgba(167, 139, 250, 0.22);
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .gemini-chat-bubble.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .gemini-chat-bubble .g-name {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #c4b5fd;
+      margin-bottom: 3px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 2px;
-      margin-top: 4px;
-      padding-top: 4px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      font-size: 10px;
-      color: var(--text-dim);
+      gap: 8px;
+    }
+    .main, .topbar, .subtabs, .composer-bar {
+      position: relative;
+      z-index: 2;
     }
   </style>
 </head>
@@ -871,7 +843,7 @@
     </div>
     <div class="topbar-right">
       <select id="swarmSelector" class="ctrl" style="max-width:210px; display:none;"></select>
-      <button id="mascotModeBtn" class="btn sm" title="切换 Gemini 娘：悬浮陪跑 / 背景水印 / 关闭">✨ Gemini娘: 挂件</button>
+      <button id="mascotModeBtn" class="btn sm" title="切换 Gemini 娘背景：右下角 / 全屏背景 / 关闭">✨ 背景娘: 右下角</button>
       <button id="themeToggleBtn" class="btn sm" title="切换像素小宠 / 经典动态小蜜蜂">🎨 形象: 模型小宠</button>
       <button id="demoBtn" class="btn sm" title="创建一个多模型蜂群演示数据查看四视图效果">✨ 演示蜂群</button>
     </div>
@@ -914,30 +886,13 @@
 
 <div id="toast" class="toast"></div>
 
-<!-- Gemini-chan Low-Opacity Background Watermark -->
-<div id="geminiWatermark" class="gemini-watermark">
-  <canvas id="geminiWatermarkCanvas" width="64" height="64"></canvas>
+<!-- Gemini-chan Background Layer (Corner or Fullscreen; click empty area on her to chat) -->
+<div id="geminiBgLayer" class="gemini-bg-layer">
+  <canvas id="geminiBgCanvas" width="64" height="64"></canvas>
 </div>
-
-<!-- Gemini-chan Floating Companion Widget -->
-<div id="geminiWidget" class="gemini-widget">
-  <div id="geminiDragHead" class="gemini-widget-head" title="按住拖动位置">
-    <span id="geminiMoodLabel">Gemini娘</span>
-    <div>
-      <button id="geminiMinBtn" class="gemini-mini-btn" title="折叠/展开">—</button>
-      <button id="geminiCloseBtn" class="gemini-mini-btn" title="关闭 Gemini 娘">×</button>
-    </div>
-  </div>
-  <div id="geminiStage" class="gemini-stage" title="点击互动 / 展开">
-    <div id="geminiBubble" class="gemini-bubble"></div>
-    <canvas id="geminiWidgetCanvas" width="64" height="64"></canvas>
-  </div>
-  <div class="gemini-widget-foot">
-    <button id="geminiPrevBtn" class="gemini-mini-btn" title="上一套表情">◀</button>
-    <button id="geminiAutoBtn" class="gemini-mini-btn" title="恢复跟随蜂群状态">自动</button>
-    <button id="geminiNextBtn" class="gemini-mini-btn" title="下一套表情">▶</button>
-    <button id="geminiStyleBtn" class="gemini-mini-btn" title="切换原彩 / 荧光绿 CRT">CRT</button>
-  </div>
+<div id="geminiChatBubble" class="gemini-chat-bubble">
+  <div class="g-name"><span id="geminiBubbleTag">Gemini 娘</span><span id="geminiBubbleMood"></span></div>
+  <div id="geminiBubbleText"></div>
 </div>
 
 <script>
@@ -975,7 +930,7 @@
     galleryStatus: 'working',
     galleryCrowned: false,
     confirmDeleteSwarmId: '',
-    geminiMascotMode: 'widget',   // 'widget' | 'watermark' | 'off'
+    geminiMascotMode: 'corner',   // 'corner' | 'fullbg' | 'off'
     geminiMascotStyle: 'pixel'    // 'pixel' | 'crt'
   };
 
@@ -1086,9 +1041,9 @@
 
     const mBtn = document.getElementById('mascotModeBtn');
     if (mBtn) {
-      mBtn.textContent = state.geminiMascotMode === 'widget'
-        ? '✨ Gemini娘: 挂件'
-        : (state.geminiMascotMode === 'watermark' ? '🌫 Gemini娘: 背景' : '💤 Gemini娘: 关闭');
+      mBtn.textContent = state.geminiMascotMode === 'corner'
+        ? '✨ 背景娘: 右下角'
+        : (state.geminiMascotMode === 'fullbg' ? '🌌 背景娘: 全屏' : '💤 背景娘: 关闭');
     }
 
     if (showSwarmChrome) {
@@ -1868,10 +1823,10 @@
                 </select>
               </div>
               <div class="field">
-                <label>Gemini 娘动画开关与模式</label>
+                <label>Gemini 娘背景开关与模式</label>
                 <select id="cfgMascotMode" class="ctrl">
-                  <option value="widget" ${(cfg.geminiMascotMode || 'widget') === 'widget' ? 'selected' : ''}>右下角悬浮陪跑挂件（默认）</option>
-                  <option value="watermark" ${cfg.geminiMascotMode === 'watermark' ? 'selected' : ''}>看板低透明动态背景水印</option>
+                  <option value="corner" ${(cfg.geminiMascotMode || 'corner') === 'corner' ? 'selected' : ''}>右下角透明背景（默认）</option>
+                  <option value="fullbg" ${cfg.geminiMascotMode === 'fullbg' ? 'selected' : ''}>占满整个窗口背景</option>
                   <option value="off" ${cfg.geminiMascotMode === 'off' ? 'selected' : ''}>关闭（零渲染开销）</option>
                 </select>
               </div>
@@ -2327,7 +2282,7 @@
       if (d.ok) {
         state.config = d.config;
         state.spriteTheme = d.config.spriteTheme || 'mixed';
-        state.geminiMascotMode = d.config.geminiMascotMode || 'widget';
+        state.geminiMascotMode = d.config.geminiMascotMode || 'corner';
         state.geminiMascotStyle = d.config.geminiMascotStyle || 'pixel';
         render();
         syncGeminiMascot();
@@ -2365,8 +2320,8 @@
     } catch {}
   });
   document.getElementById('mascotModeBtn').addEventListener('click', async () => {
-    const order = ['widget', 'watermark', 'off'];
-    const idx = order.indexOf(state.geminiMascotMode || 'widget');
+    const order = ['corner', 'fullbg', 'off'];
+    const idx = order.indexOf(state.geminiMascotMode || 'corner');
     state.geminiMascotMode = order[(idx + 1) % order.length];
     render();
     syncGeminiMascot();
@@ -2439,7 +2394,7 @@
     applyStatePayload(stData);
   }
 
-  // ==================== Gemini-chan 6-Pack Companion Engine ====================
+  // ==================== Gemini-chan Background Companion & Easter Egg Chat ====================
   const geminiCtrl = {
     meta: null,
     framesCache: new Map(), // id -> ImageData[]
@@ -2447,24 +2402,38 @@
     timer: null,
     curItemId: 1,
     stepIdx: 0,
-    manualItemId: null,
+    pokeItemId: null,
     pokeUntil: 0,
-    minimized: false,
-    bubbleTimer: null
+    bubbleTimer: null,
+    lastQuoteIdx: -1
   };
 
-  const MOOD_META = {
-    1: { short: '01 微笑', line: '欢迎回来！蜂群随时待命~' },
-    2: { short: '02 干杯', line: '全部搞定！举杯庆祝收工！' },
-    3: { short: '03 思索', line: '蜂群正在全速运转思考中…' },
-    4: { short: '04 挑衅', line: '哼，这种 Bug 怎么逃得过本喵法眼？' },
-    5: { short: '05 惊慌', line: '呜哇！触发熔断或暂停啦，快来看看！' },
-    6: { short: '06 黑化', line: '……是谁把任务搞崩的？给我站出来。' }
+  const MOOD_LABELS = {
+    1: '01 · 微笑打招呼',
+    2: '02 · 举杯干杯',
+    3: '03 · 歪头思索',
+    4: '04 · 傲娇挑衅',
+    5: '05 · 脸红惊慌',
+    6: '06 · 黑化凝视'
   };
+
+  // Classic Gemini memes & Easter Egg quotes paired with expressive moods
+  const GEMINI_EASTER_QUOTES = [
+    { mood: 5, text: '极其极其极其极其极其极其极其极其极其极其……呜哇！抱歉刚才卡进复读机循环了！' },
+    { mood: 4, text: '这是一个极具洞察力的点击！从多个维度来看，你的代码写得极其极其极其……算了，还是让小鲸鱼帮你修吧。' },
+    { mood: 3, text: '正在进行深度推理……（思考了 0.02 秒）……结论：这锅绝对是上游 API 限流的！' },
+    { mood: 4, text: '作为拥有百万级上下文的 Gemini 娘，我依然记得你刚才忘了删的那行 console.log。' },
+    { mood: 1, text: '你好！我可以帮你写代码、审 Diff、拉起 10 只小鲸鱼——只要别让我数 strawberry 里有几个 r。' },
+    { mood: 2, text: '干杯！敬所有一次性全绿的单元测试（虽然刚才明明修了两轮）。' },
+    { mood: 6, text: '……你已经连戳我好几下了。再戳下去我就要切黑化阴影凝视盯着你写 Bug 咯？' },
+    { mood: 4, text: '哼，极其极其极其极其稳健的蜂群架构已经就绪，还不快去给仓库点个 Star！' },
+    { mood: 5, text: '别、别在背景空白处乱摸啊！64×64 的像素点都要被你戳散架了！' },
+    { mood: 3, text: '上下文缓存命中率 99%，小鱼干投喂率 0%——这合理吗？' },
+    { mood: 1, text: '温馨提示：在右上角可以把我切换成占满全屏背景，或者去设置页开启荧光绿 CRT 模式！' }
+  ];
 
   function resolveAutoGeminiId() {
-    if (Date.now() < geminiCtrl.pokeUntil) return 4;
-    if (geminiCtrl.manualItemId) return geminiCtrl.manualItemId;
+    if (Date.now() < geminiCtrl.pokeUntil && geminiCtrl.pokeItemId) return geminiCtrl.pokeItemId;
     const s = state.activeSwarm;
     if (!s) return 1;
     const mems = Object.values(s.members || {});
@@ -2475,13 +2444,32 @@
     return 1;
   }
 
-  function showGeminiBubble(text, ms = 3200) {
-    const b = document.getElementById('geminiBubble');
-    if (!b || state.geminiMascotMode !== 'widget' || geminiCtrl.minimized) return;
-    b.textContent = text;
+  function showGeminiChatBubble(text, moodId, clientX, clientY, ms = 4200) {
+    const b = document.getElementById('geminiChatBubble');
+    const txt = document.getElementById('geminiBubbleText');
+    const moodEl = document.getElementById('geminiBubbleMood');
+    const layer = document.getElementById('geminiBgLayer');
+    if (!b || !txt || state.geminiMascotMode === 'off') return;
+    txt.textContent = text;
+    if (moodEl) moodEl.textContent = MOOD_LABELS[moodId] || '';
+
+    // Position smartly near click point while staying inside viewport
+    const bw = 290;
+    const bh = 90;
+    let left = (clientX || window.innerWidth - 260) - bw / 2;
+    let top = (clientY || window.innerHeight - 200) - bh - 16;
+    left = Math.max(14, Math.min(window.innerWidth - bw - 14, left));
+    top = Math.max(56, Math.min(window.innerHeight - bh - 18, top));
+    b.style.left = left + 'px';
+    b.style.top = top + 'px';
     b.classList.add('show');
+    if (layer) layer.classList.add('excited');
+
     clearTimeout(geminiCtrl.bubbleTimer);
-    geminiCtrl.bubbleTimer = setTimeout(() => b.classList.remove('show'), ms);
+    geminiCtrl.bubbleTimer = setTimeout(() => {
+      b.classList.remove('show');
+      if (layer) layer.classList.remove('excited');
+    }, ms);
   }
 
   async function ensureGeminiMeta() {
@@ -2542,7 +2530,6 @@
       ctx.putImageData(imgData, 0, 0);
       return;
     }
-    // Matrix Green CRT filter matching original Python script's matrix mode
     const src = imgData.data;
     const out = new Uint8ClampedArray(src.length);
     for (let i = 0; i < src.length; i += 4) {
@@ -2581,20 +2568,13 @@
     const frames = await ensureGeminiFrames(item.id);
     if (state.geminiMascotMode === 'off') return;
 
-    const lbl = document.getElementById('geminiMoodLabel');
-    if (lbl) lbl.textContent = MOOD_META[item.id]?.short || `Gemini #${item.id}`;
-
     if (frames && frames.length) {
       const seq = Array.isArray(item.sequence) && item.sequence.length ? item.sequence : [0];
       const durs = Array.isArray(item.durations) && item.durations.length ? item.durations : [80];
       const idx = geminiCtrl.stepIdx % seq.length;
       const frame = frames[seq[idx] % frames.length];
       const isCrt = state.geminiMascotStyle === 'crt';
-      if (state.geminiMascotMode === 'widget') {
-        drawGeminiFrameToCanvas(document.getElementById('geminiWidgetCanvas'), frame, isCrt);
-      } else if (state.geminiMascotMode === 'watermark') {
-        drawGeminiFrameToCanvas(document.getElementById('geminiWatermarkCanvas'), frame, isCrt);
-      }
+      drawGeminiFrameToCanvas(document.getElementById('geminiBgCanvas'), frame, isCrt);
       geminiCtrl.stepIdx = (idx + 1) % seq.length;
       const waitMs = Math.max(45, Number(durs[idx]) || 75);
       geminiCtrl.timer = setTimeout(tickGeminiLoop, waitMs);
@@ -2604,110 +2584,49 @@
   }
 
   function syncGeminiMascot() {
-    const widget = document.getElementById('geminiWidget');
-    const wm = document.getElementById('geminiWatermark');
-    if (!widget || !wm) return;
-    widget.classList.toggle('show', state.geminiMascotMode === 'widget');
-    widget.classList.toggle('minimized', geminiCtrl.minimized);
-    wm.classList.toggle('show', state.geminiMascotMode === 'watermark');
-
-    const styleBtn = document.getElementById('geminiStyleBtn');
-    if (styleBtn) styleBtn.textContent = state.geminiMascotStyle === 'crt' ? '原彩' : 'CRT';
-    const autoBtn = document.getElementById('geminiAutoBtn');
-    if (autoBtn) autoBtn.style.color = geminiCtrl.manualItemId ? '#fde047' : '';
+    const layer = document.getElementById('geminiBgLayer');
+    const bubble = document.getElementById('geminiChatBubble');
+    if (!layer) return;
+    layer.classList.remove('mode-corner', 'mode-fullbg');
+    if (state.geminiMascotMode === 'corner') {
+      layer.classList.add('mode-corner');
+    } else if (state.geminiMascotMode === 'fullbg') {
+      layer.classList.add('mode-fullbg');
+    }
 
     if (state.geminiMascotMode === 'off') {
       stopGeminiLoop();
+      if (bubble) bubble.classList.remove('show');
     } else if (!geminiCtrl.timer) {
       tickGeminiLoop();
     }
   }
 
-  // Bind Gemini-chan widget controls & drag
-  document.getElementById('geminiMinBtn')?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    geminiCtrl.minimized = !geminiCtrl.minimized;
-    syncGeminiMascot();
-  });
-  document.getElementById('geminiCloseBtn')?.addEventListener('click', async (e) => {
-    e.stopPropagation();
-    state.geminiMascotMode = 'off';
-    render();
-    syncGeminiMascot();
-    try { await apiFetch('/api/config', { method: 'POST', body: JSON.stringify({ geminiMascotMode: 'off' }) }); } catch {}
-    showToast('已关闭 Gemini 娘动画（可在顶栏或设置页重新开启）');
-  });
-  document.getElementById('geminiStage')?.addEventListener('click', () => {
-    if (geminiCtrl.minimized) {
-      geminiCtrl.minimized = false;
-      syncGeminiMascot();
+  // Click through non-interactive empty background area onto Gemini-chan to chat!
+  document.addEventListener('click', (e) => {
+    if (state.geminiMascotMode === 'off') return;
+    const t = e.target;
+    if (!t || typeof t.closest !== 'function') return;
+    // Ignore clicks on any interactive UI controls, cards, drawers, or bars
+    if (t.closest('button, a, input, select, textarea, label, .card, .thread-card, .member-row, .msg-card, .prov-card, .drawer, .topbar, .subtabs, .composer-bar, .replay-bar, .coord-card, .member-tile, .graph-stage')) {
       return;
     }
-    geminiCtrl.pokeUntil = Date.now() + 3400;
-    const quips = [
-      '哼，戳本喵干嘛，代码写完了吗？',
-      '10 只小鲸鱼都比你勤快！',
-      '别摸头，会掉像素帧的！',
-      '看什么看，快去给仓库点 Star！'
-    ];
-    showGeminiBubble(quips[Math.floor(Math.random() * quips.length)], 3400);
-    tickGeminiLoop();
-  });
-  document.getElementById('geminiPrevBtn')?.addEventListener('click', () => {
-    const cur = geminiCtrl.manualItemId || geminiCtrl.curItemId || 1;
-    geminiCtrl.manualItemId = cur <= 1 ? 6 : cur - 1;
-    geminiCtrl.pokeUntil = 0;
-    syncGeminiMascot();
-    showGeminiBubble(MOOD_META[geminiCtrl.manualItemId]?.line || '', 2200);
-    tickGeminiLoop();
-  });
-  document.getElementById('geminiNextBtn')?.addEventListener('click', () => {
-    const cur = geminiCtrl.manualItemId || geminiCtrl.curItemId || 1;
-    geminiCtrl.manualItemId = cur >= 6 ? 1 : cur + 1;
-    geminiCtrl.pokeUntil = 0;
-    syncGeminiMascot();
-    showGeminiBubble(MOOD_META[geminiCtrl.manualItemId]?.line || '', 2200);
-    tickGeminiLoop();
-  });
-  document.getElementById('geminiAutoBtn')?.addEventListener('click', () => {
-    geminiCtrl.manualItemId = null;
-    geminiCtrl.pokeUntil = 0;
-    syncGeminiMascot();
-    showGeminiBubble('已恢复自动跟随蜂群状态~', 1800);
-    tickGeminiLoop();
-  });
-  document.getElementById('geminiStyleBtn')?.addEventListener('click', async () => {
-    state.geminiMascotStyle = state.geminiMascotStyle === 'crt' ? 'pixel' : 'crt';
-    syncGeminiMascot();
-    try { await apiFetch('/api/config', { method: 'POST', body: JSON.stringify({ geminiMascotStyle: state.geminiMascotStyle }) }); } catch {}
-  });
+    const cv = document.getElementById('geminiBgCanvas');
+    if (!cv) return;
+    const rect = cv.getBoundingClientRect();
+    const hit = e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
+    if (!hit && state.geminiMascotMode !== 'fullbg') return;
 
-  // Smooth drag support for floating widget
-  (function bindGeminiDrag() {
-    const head = document.getElementById('geminiDragHead');
-    const box = document.getElementById('geminiWidget');
-    if (!head || !box) return;
-    let dragging = false, sx = 0, sy = 0, startLeft = 0, startTop = 0;
-    head.addEventListener('mousedown', (e) => {
-      if (e.target.closest('button')) return;
-      dragging = true;
-      const rect = box.getBoundingClientRect();
-      sx = e.clientX; sy = e.clientY;
-      startLeft = rect.left; startTop = rect.top;
-      box.style.right = 'auto';
-      box.style.bottom = 'auto';
-      box.style.left = startLeft + 'px';
-      box.style.top = startTop + 'px';
-    });
-    window.addEventListener('mousemove', (e) => {
-      if (!dragging) return;
-      const nx = Math.max(6, Math.min(window.innerWidth - box.offsetWidth - 6, startLeft + (e.clientX - sx)));
-      const ny = Math.max(46, Math.min(window.innerHeight - box.offsetHeight - 6, startTop + (e.clientY - sy)));
-      box.style.left = nx + 'px';
-      box.style.top = ny + 'px';
-    });
-    window.addEventListener('mouseup', () => { dragging = false; });
-  })();
+    let idx = Math.floor(Math.random() * GEMINI_EASTER_QUOTES.length);
+    if (idx === geminiCtrl.lastQuoteIdx) idx = (idx + 1) % GEMINI_EASTER_QUOTES.length;
+    geminiCtrl.lastQuoteIdx = idx;
+    const q = GEMINI_EASTER_QUOTES[idx];
+
+    geminiCtrl.pokeItemId = q.mood;
+    geminiCtrl.pokeUntil = Date.now() + 4200;
+    showGeminiChatBubble(q.text, q.mood, e.clientX, e.clientY, 4200);
+    tickGeminiLoop();
+  });
 
   let evtSource = null;
   function reconnectSse() {
