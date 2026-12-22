@@ -813,8 +813,8 @@
     .gemini-stage.mode-bg {
       display: block;
       z-index: 1;
-      right: 16px;
-      bottom: 16px;
+      right: 16px !important;
+      bottom: 16px !important;
       left: auto !important;
       top: auto !important;
       width: 210px;
@@ -2754,6 +2754,11 @@
 
     if (mode === 'float') {
       applySavedFloatPosition(stage);
+    } else {
+      stage.style.left = '';
+      stage.style.top = '';
+      stage.style.right = '';
+      stage.style.bottom = '';
     }
 
     if (mode === 'off') {
