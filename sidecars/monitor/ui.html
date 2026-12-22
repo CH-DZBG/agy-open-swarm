@@ -29,7 +29,40 @@
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(148, 163, 184, 0.24) transparent;
+    }
+    html {
+      color-scheme: dark;
+    }
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.22);
+      border-radius: 999px;
+      border: 1.5px solid transparent;
+      background-clip: content-box;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(167, 139, 250, 0.56);
+      border: 1px solid transparent;
+      background-clip: content-box;
+    }
+    ::-webkit-scrollbar-thumb:active {
+      background: rgba(192, 132, 252, 0.80);
+      border: 1px solid transparent;
+      background-clip: content-box;
+    }
+    ::-webkit-scrollbar-corner {
+      background: transparent;
+    }
     html, body {
       margin: 0; padding: 0;
       background: var(--bg);
@@ -743,104 +776,148 @@
     }
     .toast.show { display: block; }
 
-    /* Gemini-chan Corner Background + Fixed Left Side Speech Bubble */
-    .gemini-bg-layer {
+    /* Gemini-chan Transparent Top Floating Sprite / Corner Background + Borderless Purple Gradient Voice Bar */
+    .gemini-stage {
       position: fixed;
+      right: 18px;
+      bottom: 22px;
+      width: 158px;
+      height: 158px;
+      display: none;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      transition: opacity 0.24s ease, transform 0.22s ease, filter 0.22s ease;
+    }
+    .gemini-stage.mode-float {
+      display: block;
+      z-index: 65;
+      pointer-events: auto;
+      opacity: 0.96;
+      cursor: grab;
+      filter: drop-shadow(0 6px 18px rgba(139, 92, 246, 0.32));
+    }
+    .gemini-stage.mode-float:hover {
+      opacity: 1;
+      filter: drop-shadow(0 8px 24px rgba(167, 139, 250, 0.52));
+    }
+    .gemini-stage.mode-float.dragging {
+      cursor: grabbing;
+      transition: none;
+      transform: scale(1.04);
+      filter: drop-shadow(0 12px 28px rgba(192, 132, 252, 0.62));
+    }
+    .gemini-stage.mode-bg {
+      display: block;
+      z-index: 1;
       right: 16px;
       bottom: 16px;
+      left: auto !important;
+      top: auto !important;
       width: 210px;
       height: 210px;
       pointer-events: none;
-      z-index: 1;
-      display: none;
       opacity: 0.30;
       filter: drop-shadow(0 0 18px rgba(148, 127, 214, 0.28));
-      transition: opacity 0.25s ease, transform 0.25s ease;
     }
-    .gemini-bg-layer.show { display: block; }
-    .gemini-bg-layer.excited {
+    .gemini-stage.mode-bg.excited {
       opacity: 0.68;
       transform: scale(1.03);
     }
-    .gemini-bg-layer canvas {
+    .gemini-stage.mode-float.excited {
+      transform: scale(1.05);
+      filter: drop-shadow(0 0 26px rgba(192, 132, 252, 0.68));
+    }
+    .gemini-stage canvas {
       width: 100%;
       height: 100%;
       image-rendering: pixelated;
       display: block;
+      pointer-events: none;
     }
 
-    .gemini-chat-bubble {
+    /* Borderless Bottom Purple Gradient Speaking Backdrop + Animated Voice Equalizer */
+    .gemini-voice-bar {
       position: fixed;
-      right: 234px;
-      bottom: 72px;
-      width: 268px;
-      background: linear-gradient(135deg, rgba(26, 21, 46, 0.94), rgba(14, 17, 26, 0.96));
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(167, 139, 250, 0.45);
-      border-radius: 12px;
-      padding: 11px 14px 12px 16px;
-      color: #f3e8ff;
-      font-size: 12.5px;
-      line-height: 1.55;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 20px rgba(139, 92, 246, 0.18);
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 72;
       pointer-events: none;
-      z-index: 60;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 44px 28px 18px;
+      background: linear-gradient(
+        to top,
+        rgba(76, 29, 149, 0.78) 0%,
+        rgba(109, 40, 217, 0.42) 38%,
+        rgba(139, 92, 246, 0.12) 72%,
+        rgba(88, 28, 135, 0) 100%
+      );
       opacity: 0;
-      transform: translateX(10px);
-      transition: opacity 0.22s ease, transform 0.22s ease;
+      transform: translateY(14px);
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .gemini-chat-bubble::before {
+    .gemini-voice-bar::after {
       content: "";
       position: absolute;
       left: 0;
-      top: 10px;
-      bottom: 10px;
-      width: 3px;
-      border-radius: 0 3px 3px 0;
-      background: linear-gradient(180deg, #c084fc, #38bdf8);
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent 5%, rgba(192, 132, 252, 0.85) 35%, rgba(56, 189, 248, 0.85) 65%, transparent 95%);
+      opacity: 0.75;
     }
-    .gemini-chat-bubble::after {
-      content: "";
-      position: absolute;
-      right: -6px;
-      bottom: 24px;
-      width: 11px;
-      height: 11px;
-      background: #121521;
-      border-top: 1px solid rgba(167, 139, 250, 0.45);
-      border-right: 1px solid rgba(167, 139, 250, 0.45);
-      transform: rotate(45deg);
-    }
-    .gemini-chat-bubble.show {
+    .gemini-voice-bar.show {
       opacity: 1;
-      transform: translateX(0);
+      transform: translateY(0);
     }
-    .gemini-chat-bubble .g-head {
-      display: flex;
+    .gemini-voice-inner {
+      display: inline-flex;
       align-items: center;
-      gap: 6px;
-      margin-bottom: 5px;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      color: #c4b5fd;
-      text-transform: uppercase;
+      gap: 13px;
+      max-width: min(680px, calc(100vw - 48px));
     }
-    .gemini-chat-bubble .g-spark {
-      color: #38bdf8;
-      font-size: 11px;
+    .voice-eq {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      height: 20px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 8px rgba(192, 132, 252, 0.75));
     }
-    @media (max-width: 540px) {
-      .gemini-chat-bubble {
-        right: 16px;
-        bottom: 232px;
-        width: min(268px, calc(100vw - 32px));
-      }
-      .gemini-chat-bubble::after {
-        right: 36px;
-        bottom: -6px;
-        transform: rotate(135deg);
-      }
+    .voice-eq i {
+      display: block;
+      width: 3px;
+      height: 6px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #f5d0fe 0%, #c084fc 55%, #38bdf8 100%);
+      animation: voiceWave 0.9s ease-in-out infinite;
+      animation-play-state: paused;
+    }
+    .gemini-voice-bar.show .voice-eq i {
+      animation-play-state: running;
+    }
+    .voice-eq i:nth-child(1) { animation-delay: 0.00s; animation-duration: 0.78s; }
+    .voice-eq i:nth-child(2) { animation-delay: 0.14s; animation-duration: 0.64s; }
+    .voice-eq i:nth-child(3) { animation-delay: 0.28s; animation-duration: 0.86s; }
+    .voice-eq i:nth-child(4) { animation-delay: 0.08s; animation-duration: 0.70s; }
+    .voice-eq i:nth-child(5) { animation-delay: 0.22s; animation-duration: 0.82s; }
+    @keyframes voiceWave {
+      0%, 100% { height: 5px; opacity: 0.55; }
+      50% { height: 19px; opacity: 1; }
+    }
+    .gemini-voice-text {
+      color: #faf5ff;
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.55;
+      letter-spacing: 0.2px;
+      text-shadow: 0 2px 12px rgba(15, 10, 32, 0.92), 0 0 18px rgba(139, 92, 246, 0.45);
     }
     .main, .topbar, .subtabs, .composer-bar {
       position: relative;
@@ -865,7 +942,7 @@
     </div>
     <div class="topbar-right">
       <select id="swarmSelector" class="ctrl" style="max-width:210px; display:none;"></select>
-      <button id="mascotModeBtn" class="btn sm" title="开关右下角 Gemini 娘动态背景">✨ Gemini娘: 开</button>
+      <button id="mascotModeBtn" class="btn sm" title="切换 Gemini 娘：顶层透明浮窗 / 右下角背景 / 关闭">✨ Gemini娘: 浮窗</button>
       <button id="themeToggleBtn" class="btn sm" title="切换像素小宠 / 经典动态小蜜蜂">🎨 形象: 模型小宠</button>
       <button id="demoBtn" class="btn sm" title="创建一个多模型蜂群演示数据查看四视图效果">✨ 演示蜂群</button>
     </div>
@@ -908,13 +985,15 @@
 
 <div id="toast" class="toast"></div>
 
-<!-- Gemini-chan Corner Background + Fixed Left Side Speech Bubble -->
-<div id="geminiBgLayer" class="gemini-bg-layer">
+<!-- Gemini-chan Transparent Top Floating Sprite / Corner Background + Borderless Purple Gradient Voice Bar -->
+<div id="geminiStage" class="gemini-stage" title="点击互动 · 浮窗模式下可自由拖动">
   <canvas id="geminiBgCanvas" width="64" height="64"></canvas>
 </div>
-<div id="geminiChatBubble" class="gemini-chat-bubble">
-  <div class="g-head"><span class="g-spark">✦</span><span>Gemini 娘</span></div>
-  <div id="geminiBubbleText"></div>
+<div id="geminiVoiceBar" class="gemini-voice-bar" aria-live="polite">
+  <div class="gemini-voice-inner">
+    <span class="voice-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <span id="geminiBubbleText" class="gemini-voice-text"></span>
+  </div>
 </div>
 
 <script>
@@ -952,7 +1031,7 @@
     galleryStatus: 'working',
     galleryCrowned: false,
     confirmDeleteSwarmId: '',
-    geminiMascotMode: 'on',       // 'on' | 'off'
+    geminiMascotMode: 'float',    // 'float' | 'bg' | 'off'
     geminiMascotStyle: 'pixel'    // 'pixel' | 'crt'
   };
 
@@ -1063,7 +1142,8 @@
 
     const mBtn = document.getElementById('mascotModeBtn');
     if (mBtn) {
-      mBtn.textContent = state.geminiMascotMode === 'off' ? '💤 Gemini娘: 关' : '✨ Gemini娘: 开';
+      const mLabels = { float: '✨ Gemini娘: 浮窗', bg: '🌌 Gemini娘: 背景', off: '💤 Gemini娘: 关' };
+      mBtn.textContent = mLabels[state.geminiMascotMode] || mLabels.float;
     }
 
     if (showSwarmChrome) {
@@ -1851,9 +1931,10 @@
                 </select>
               </div>
               <div class="field">
-                <label>右下角 Gemini 娘背景开关</label>
+                <label>Gemini 娘显示模式</label>
                 <select id="cfgMascotMode" class="ctrl">
-                  <option value="on" ${cfg.geminiMascotMode !== 'off' ? 'selected' : ''}>开启（右下角透明背景，点击空白处互动）</option>
+                  <option value="float" ${(cfg.geminiMascotMode || 'float') === 'float' ? 'selected' : ''}>顶层透明浮窗（无边框可拖动，推荐）</option>
+                  <option value="bg" ${cfg.geminiMascotMode === 'bg' ? 'selected' : ''}>右下角透明背景（点击空白区互动）</option>
                   <option value="off" ${cfg.geminiMascotMode === 'off' ? 'selected' : ''}>关闭（零渲染开销）</option>
                 </select>
               </div>
@@ -2328,7 +2409,7 @@
       if (d.ok) {
         state.config = d.config;
         state.spriteTheme = d.config.spriteTheme || 'mixed';
-        state.geminiMascotMode = d.config.geminiMascotMode === 'off' ? 'off' : 'on';
+        state.geminiMascotMode = d.config.geminiMascotMode || 'float';
         state.geminiMascotStyle = d.config.geminiMascotStyle || 'pixel';
         render();
         syncGeminiMascot();
@@ -2366,7 +2447,9 @@
     } catch {}
   });
   document.getElementById('mascotModeBtn').addEventListener('click', async () => {
-    state.geminiMascotMode = state.geminiMascotMode === 'off' ? 'on' : 'off';
+    const order = ['float', 'bg', 'off'];
+    const cur = order.includes(state.geminiMascotMode) ? state.geminiMascotMode : 'float';
+    state.geminiMascotMode = order[(order.indexOf(cur) + 1) % order.length];
     render();
     syncGeminiMascot();
     try {
@@ -2438,7 +2521,8 @@
     applyStatePayload(stData);
   }
 
-  // ==================== Gemini-chan Background Companion & Easter Egg Chat ====================
+  // ==================== Gemini-chan 12-Pack Companion & Borderless Voice Bar ====================
+  const GEMINI_FLOAT_POS_KEY = 'openSwarm.geminiFloatPos.v1';
   const geminiCtrl = {
     meta: null,
     framesCache: new Map(), // id -> ImageData[]
@@ -2449,50 +2533,104 @@
     pokeItemId: null,
     pokeUntil: 0,
     bubbleTimer: null,
-    lastQuoteIdx: -1
+    lastQuoteIdx: -1,
+    drag: null
   };
 
-  // Classic Gemini memes & Easter Egg quotes paired with expressive moods
+  // Classic Gemini memes & Easter Egg quotes paired with the 12-pack expressive animations
   const GEMINI_EASTER_QUOTES = [
     { mood: 5, text: '极其极其极其极其极其极其极其极其极其极其……呜哇！抱歉刚才卡进复读机循环了！' },
     { mood: 4, text: '这是一个极具洞察力的点击！从多个维度来看，你的代码写得极其极其极其……算了，还是让小鲸鱼帮你修吧。' },
+    { mood: 13, text: '✨ 魔法少女形态展开！16 帧全开——现在开始，你的所有单测都会一键全绿！' },
+    { mood: 7, text: '比心撒花～今天也在努力帮 Antigravity 省额度，把重活都交给大肥鱼们干！' },
+    { mood: 10, text: '墨镜一戴，谁都不爱。10 只并发 Worker 已就位，准备好迎接降维打击了吗？' },
     { mood: 3, text: '正在进行深度推理……（思考了 0.02 秒）……结论：这锅绝对是上游 API 限流的！' },
-    { mood: 4, text: '作为拥有百万级上下文的 Gemini 娘，我依然记得你刚才忘了删的那行 console.log。' },
+    { mood: 4, text: '作为拥有百万级上下文的助手，我依然记得你刚才忘了删的那行 console.log。' },
     { mood: 1, text: '你好！我可以帮你写代码、审 Diff、拉起 10 只小鲸鱼——只要别让我数 strawberry 里有几个 r。' },
-    { mood: 2, text: '干杯！敬所有一次性全绿的单元测试（虽然刚才明明修了两轮）。' },
+    { mood: 12, text: '欢呼撒彩带！敬所有一次性全绿的单元测试（虽然刚才明明修了两轮）。' },
+    { mood: 2, text: '干杯！没有解决不了的 Merge Conflict，如果有，就再拉一只只读 verifier！' },
+    { mood: 8, text: '气鼓鼓！都说了别直接往 main 分支硬写，开个 Git Worktree 很花时间吗！' },
     { mood: 6, text: '……你已经连戳我好几下了。再戳下去我就要切黑化阴影凝视盯着你写 Bug 咯？' },
-    { mood: 4, text: '哼，极其极其极其极其稳健的蜂群架构已经就绪，还不快去给仓库点个 Star！' },
-    { mood: 5, text: '别、别在右下角乱摸啊！64×64 的像素点都要被你戳散架了！' },
-    { mood: 3, text: '上下文缓存命中率 99%，小鱼干投喂率 0%——这合理吗？' },
-    { mood: 1, text: '温馨提示：去「模型库 Providers」的全局设置里还能给我开启荧光绿 CRT 画风哦！' }
+    { mood: 11, text: '呼哈……蜂群都睡着了吗？那我也打个哈欠眯一会儿，有新任务记得喊我……' },
+    { mood: 7, text: '偷偷告诉你：浮窗模式下可以把我拖到屏幕任意角落，设置里还能切荧光绿 CRT 画风哦！' }
   ];
 
   function resolveAutoGeminiId() {
     if (Date.now() < geminiCtrl.pokeUntil && geminiCtrl.pokeItemId) return geminiCtrl.pokeItemId;
     const s = state.activeSwarm;
-    if (!s || s.status === 'stopped') return 1;
+    if (!s) return 1;
     const mems = Object.values(s.members || {});
+    const errCount = mems.filter((m) => m.status === 'error' || m.status === 'failed').length;
+    const workingCount = mems.filter((m) => m.status === 'working' || m.status === 'queued').length;
     if (s.status === 'stalled' || s.status === 'paused') return 5;
-    if (mems.some((m) => m.status === 'error' || m.status === 'failed')) return 6;
-    if (s.status === 'completed') return 2;
-    if (s.status === 'running' || mems.some((m) => m.status === 'working' || m.status === 'queued')) return 3;
+    if (errCount >= 2) return 6;
+    if (errCount === 1) return 8;
+    if (s.status === 'completed') return mems.length >= 2 ? 12 : 2;
+    if (workingCount >= 3) return 10;
+    if (s.status === 'running' || workingCount > 0) return 3;
+    if (s.status === 'stopped') return 11;
     return 1;
   }
 
-  function showGeminiChatBubble(text, ms = 4400) {
-    const b = document.getElementById('geminiChatBubble');
+  function showGeminiVoiceLine(text, ms = 4600) {
+    const bar = document.getElementById('geminiVoiceBar');
     const txt = document.getElementById('geminiBubbleText');
-    const layer = document.getElementById('geminiBgLayer');
-    if (!b || !txt || state.geminiMascotMode === 'off') return;
+    const stage = document.getElementById('geminiStage');
+    if (!bar || !txt || state.geminiMascotMode === 'off') return;
     txt.textContent = text;
-    b.classList.add('show');
-    if (layer) layer.classList.add('excited');
+    bar.classList.add('show');
+    if (stage) stage.classList.add('excited');
 
     clearTimeout(geminiCtrl.bubbleTimer);
     geminiCtrl.bubbleTimer = setTimeout(() => {
-      b.classList.remove('show');
-      if (layer) layer.classList.remove('excited');
+      bar.classList.remove('show');
+      if (stage) stage.classList.remove('excited');
     }, ms);
+  }
+
+  function triggerGeminiPoke() {
+    let idx = Math.floor(Math.random() * GEMINI_EASTER_QUOTES.length);
+    if (idx === geminiCtrl.lastQuoteIdx) idx = (idx + 1) % GEMINI_EASTER_QUOTES.length;
+    geminiCtrl.lastQuoteIdx = idx;
+    const q = GEMINI_EASTER_QUOTES[idx];
+    const holdMs = q.mood === 13 ? 5400 : 4600;
+    geminiCtrl.pokeItemId = q.mood;
+    geminiCtrl.pokeUntil = Date.now() + holdMs;
+    showGeminiVoiceLine(q.text, holdMs);
+    tickGeminiLoop();
+  }
+
+  function clampFloatPos(left, top, el) {
+    const w = el ? el.offsetWidth || 158 : 158;
+    const h = el ? el.offsetHeight || 158 : 158;
+    const maxL = Math.max(8, window.innerWidth - w - 8);
+    const maxT = Math.max(8, window.innerHeight - h - 8);
+    return {
+      left: Math.min(maxL, Math.max(8, Math.round(left))),
+      top: Math.min(maxT, Math.max(8, Math.round(top)))
+    };
+  }
+
+  function applySavedFloatPosition(stage) {
+    if (!stage) return;
+    try {
+      const raw = localStorage.getItem(GEMINI_FLOAT_POS_KEY);
+      if (!raw) {
+        stage.style.left = '';
+        stage.style.top = '';
+        stage.style.right = '18px';
+        stage.style.bottom = '22px';
+        return;
+      }
+      const pos = JSON.parse(raw);
+      if (Number.isFinite(pos?.left) && Number.isFinite(pos?.top)) {
+        const clamped = clampFloatPos(pos.left, pos.top, stage);
+        stage.style.left = clamped.left + 'px';
+        stage.style.top = clamped.top + 'px';
+        stage.style.right = 'auto';
+        stage.style.bottom = 'auto';
+      }
+    } catch {}
   }
 
   async function ensureGeminiMeta() {
@@ -2607,23 +2745,80 @@
   }
 
   function syncGeminiMascot() {
-    const layer = document.getElementById('geminiBgLayer');
-    const bubble = document.getElementById('geminiChatBubble');
-    if (!layer) return;
-    const enabled = state.geminiMascotMode !== 'off';
-    layer.classList.toggle('show', enabled);
+    const stage = document.getElementById('geminiStage');
+    const bar = document.getElementById('geminiVoiceBar');
+    if (!stage) return;
+    const mode = state.geminiMascotMode === 'off' ? 'off' : (state.geminiMascotMode === 'bg' ? 'bg' : 'float');
+    stage.classList.toggle('mode-float', mode === 'float');
+    stage.classList.toggle('mode-bg', mode === 'bg');
 
-    if (!enabled) {
+    if (mode === 'float') {
+      applySavedFloatPosition(stage);
+    }
+
+    if (mode === 'off') {
       stopGeminiLoop();
-      if (bubble) bubble.classList.remove('show');
+      if (bar) bar.classList.remove('show');
     } else if (!geminiCtrl.timer) {
       tickGeminiLoop();
     }
   }
 
-  // Click through non-interactive empty background area onto Gemini-chan to chat!
+  // Borderless Top Floating Mode: Drag anywhere or click to speak
+  (function initGeminiFloatDrag() {
+    const stage = document.getElementById('geminiStage');
+    if (!stage) return;
+    stage.addEventListener('pointerdown', (e) => {
+      if (state.geminiMascotMode !== 'float' || e.button !== 0) return;
+      const rect = stage.getBoundingClientRect();
+      geminiCtrl.drag = {
+        pointerId: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        origLeft: rect.left,
+        origTop: rect.top,
+        moved: false
+      };
+      stage.setPointerCapture(e.pointerId);
+      stage.classList.add('dragging');
+      e.preventDefault();
+    });
+    stage.addEventListener('pointermove', (e) => {
+      const d = geminiCtrl.drag;
+      if (!d || d.pointerId !== e.pointerId) return;
+      const dx = e.clientX - d.startX;
+      const dy = e.clientY - d.startY;
+      if (!d.moved && Math.hypot(dx, dy) >= 6) d.moved = true;
+      if (d.moved) {
+        const pos = clampFloatPos(d.origLeft + dx, d.origTop + dy, stage);
+        stage.style.left = pos.left + 'px';
+        stage.style.top = pos.top + 'px';
+        stage.style.right = 'auto';
+        stage.style.bottom = 'auto';
+      }
+    });
+    const finishDrag = (e) => {
+      const d = geminiCtrl.drag;
+      if (!d || d.pointerId !== e.pointerId) return;
+      geminiCtrl.drag = null;
+      stage.classList.remove('dragging');
+      try { stage.releasePointerCapture(e.pointerId); } catch {}
+      if (d.moved) {
+        const rect = stage.getBoundingClientRect();
+        try {
+          localStorage.setItem(GEMINI_FLOAT_POS_KEY, JSON.stringify({ left: Math.round(rect.left), top: Math.round(rect.top) }));
+        } catch {}
+      } else {
+        triggerGeminiPoke();
+      }
+    };
+    stage.addEventListener('pointerup', finishDrag);
+    stage.addEventListener('pointercancel', finishDrag);
+  })();
+
+  // Background Mode: Click through non-interactive empty background area onto Gemini-chan to chat
   document.addEventListener('click', (e) => {
-    if (state.geminiMascotMode === 'off') return;
+    if (state.geminiMascotMode !== 'bg') return;
     const t = e.target;
     if (!t || typeof t.closest !== 'function') return;
     if (t.closest('button, a, input, select, textarea, label, .card, .thread-card, .member-row, .msg-card, .prov-card, .drawer, .topbar, .subtabs, .composer-bar, .replay-bar, .coord-card, .member-tile, .graph-stage')) {
@@ -2634,16 +2829,18 @@
     const rect = cv.getBoundingClientRect();
     const hit = e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
     if (!hit) return;
+    triggerGeminiPoke();
+  });
 
-    let idx = Math.floor(Math.random() * GEMINI_EASTER_QUOTES.length);
-    if (idx === geminiCtrl.lastQuoteIdx) idx = (idx + 1) % GEMINI_EASTER_QUOTES.length;
-    geminiCtrl.lastQuoteIdx = idx;
-    const q = GEMINI_EASTER_QUOTES[idx];
-
-    geminiCtrl.pokeItemId = q.mood;
-    geminiCtrl.pokeUntil = Date.now() + 4400;
-    showGeminiChatBubble(q.text, 4400);
-    tickGeminiLoop();
+  window.addEventListener('resize', () => {
+    if (state.geminiMascotMode === 'float') {
+      const stage = document.getElementById('geminiStage');
+      if (stage && stage.style.left && stage.style.top) {
+        const clamped = clampFloatPos(parseFloat(stage.style.left), parseFloat(stage.style.top), stage);
+        stage.style.left = clamped.left + 'px';
+        stage.style.top = clamped.top + 'px';
+      }
+    }
   });
 
   let evtSource = null;

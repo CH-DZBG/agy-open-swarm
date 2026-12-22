@@ -218,7 +218,7 @@ test('MCP server & Monitor Sidecar endpoints smoke test', async () => {
     assert.equal(mascotMetaRes.status, 200);
     const mascotMeta = await mascotMetaRes.json();
     assert.equal(mascotMeta.ok, true);
-    assert.equal(mascotMeta.items.length, 6);
+    assert.equal(mascotMeta.items.length, 12);
 
     const mascotFrameRes = await fetch(`http://127.0.0.1:${port}/api/mascot/frames/1`, {
       headers: { 'X-Sidecar-Token': 'tok123' }
