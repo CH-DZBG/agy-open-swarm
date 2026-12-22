@@ -146,6 +146,7 @@ function check() {
     path.join(PLUGIN_DEST, 'mcp', 'server.cjs'),
     path.join(PLUGIN_DEST, 'sidecars', SIDECAR_FOLDER, 'server.cjs'),
     path.join(PLUGIN_DEST, 'sidecars', SIDECAR_FOLDER, 'pixel_sprites.js'),
+    path.join(PLUGIN_DEST, 'sidecars', SIDECAR_FOLDER, 'gemini_chan_pack.json'),
     path.join(PLUGIN_DEST, 'sidecars', SIDECAR_FOLDER, 'ui.html'),
     path.join(PLUGIN_DEST, 'rules', 'AGENTS.md'),
     path.join(PLUGIN_DEST, 'skills', PLUGIN_ID, 'SKILL.md')

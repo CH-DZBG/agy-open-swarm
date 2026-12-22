@@ -3,6 +3,7 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
+const zlib = require('node:zlib');
 
 const store = require('../../lib/store.cjs');
 const config = require('../../lib/config.cjs');
@@ -109,6 +110,20 @@ function createMonitorServer(options = {}) {
   const dataDir = store.resolveDataDir(options.dataDir);
   const uiHtmlPath = options.uiHtmlPath || path.join(__dirname, 'ui.html');
   const spritesJsPath = path.join(__dirname, 'pixel_sprites.js');
+  const mascotPackPath = path.join(__dirname, 'gemini_chan_pack.json');
+
+  let mascotPackCache = null;
+  const mascotDecodedFrames = new Map(); // id -> Buffer (raw RGBA)
+
+  function loadMascotPack() {
+    if (mascotPackCache) return mascotPackCache;
+    try {
+      mascotPackCache = JSON.parse(fs.readFileSync(mascotPackPath, 'utf8'));
+      return mascotPackCache;
+    } catch {
+      return null;
+    }
+  }
 
   const envPort = parseInt(process.env.ANTIGRAVITY_SIDECAR_WEB_PORT || '', 10);
   const port = options.port !== undefined
@@ -181,7 +196,9 @@ function createMonitorServer(options = {}) {
       })),
       activeSwarm,
       activeBoard,
-      spriteTheme: cfg.spriteTheme
+      spriteTheme: cfg.spriteTheme,
+      geminiMascotMode: cfg.geminiMascotMode,
+      geminiMascotStyle: cfg.geminiMascotStyle
     };
   }
 
@@ -296,6 +313,55 @@ function createMonitorServer(options = {}) {
     if (req.method === 'GET' && pathname === '/api/state') {
       const swarmId = (urlObj.searchParams.get('swarmId') || '').trim();
       sendJson(res, 200, buildStatePayload(swarmId));
+      return;
+    }
+
+    // ---- Gemini-chan Mascot Pack (Zero-dependency native zlib decode) ----
+    if (req.method === 'GET' && pathname === '/api/mascot/meta') {
+      const pack = loadMascotPack();
+      if (!pack || !Array.isArray(pack.items)) {
+        sendJson(res, 404, { ok: false, error: 'mascot_pack_not_found' });
+        return;
+      }
+      sendJson(res, 200, {
+        ok: true,
+        width: pack.width || 64,
+        height: pack.height || 64,
+        items: pack.items.map((it) => ({
+          id: it.id,
+          title: it.title,
+          n_frames: it.n_frames,
+          sequence: it.sequence,
+          durations: it.durations
+        }))
+      });
+      return;
+    }
+
+    const mascotFrameMatch = /^\/api\/mascot\/frames\/(\d+)$/.exec(pathname);
+    if (req.method === 'GET' && mascotFrameMatch) {
+      const id = Number(mascotFrameMatch[1]);
+      const pack = loadMascotPack();
+      const item = pack && Array.isArray(pack.items) ? pack.items.find((x) => x.id === id) : null;
+      if (!item || !item.b64) {
+        sendJson(res, 404, { ok: false, error: 'mascot_item_not_found' });
+        return;
+      }
+      let buf = mascotDecodedFrames.get(id);
+      if (!buf) {
+        try {
+          buf = zlib.inflateSync(Buffer.from(item.b64, 'base64'));
+          mascotDecodedFrames.set(id, buf);
+        } catch (err) {
+          sendJson(res, 500, { ok: false, error: `decode_failed: ${err?.message || err}` });
+          return;
+        }
+      }
+      res.writeHead(200, {
+        'Content-Type': 'application/octet-stream',
+        'Cache-Control': 'private, max-age=3600'
+      });
+      res.end(buf);
       return;
     }
 

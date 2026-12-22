@@ -211,6 +211,21 @@ test('MCP server & Monitor Sidecar endpoints smoke test', async () => {
     assert.equal(spriteRes.status, 200);
     const spriteText = await spriteRes.text();
     assert.match(spriteText, /PixelSprites/);
+
+    const mascotMetaRes = await fetch(`http://127.0.0.1:${port}/api/mascot/meta`, {
+      headers: { 'X-Sidecar-Token': 'tok123' }
+    });
+    assert.equal(mascotMetaRes.status, 200);
+    const mascotMeta = await mascotMetaRes.json();
+    assert.equal(mascotMeta.ok, true);
+    assert.equal(mascotMeta.items.length, 6);
+
+    const mascotFrameRes = await fetch(`http://127.0.0.1:${port}/api/mascot/frames/1`, {
+      headers: { 'X-Sidecar-Token': 'tok123' }
+    });
+    assert.equal(mascotFrameRes.status, 200);
+    const frameBuf = await mascotFrameRes.arrayBuffer();
+    assert.equal(frameBuf.byteLength, 8 * 64 * 64 * 4);
   } finally {
     await mon.close();
     fs.rmSync(dataDir, { recursive: true, force: true });
